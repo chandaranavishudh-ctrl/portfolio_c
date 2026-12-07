@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Kuldeep Joshi | Kulverse – Director, VFX & 3D Artist</title>
   <meta name="description" content="Kuldeep Joshi (Kulverse) – freelance Director, VFX and 3D Artist creating cinematic visual effects, 3D animation and CGI." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2307070d'/><text x='50' y='68' font-size='60' font-family='Arial' font-weight='900' text-anchor='middle' fill='%2300e5ff'>K</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
@@ -150,22 +151,45 @@
       position: relative; overflow: hidden; border-radius: 18px;
       aspect-ratio: 16 / 10; border: 1px solid var(--border);
       display: flex; align-items: flex-end; text-decoration: none; color: var(--text);
-      background: linear-gradient(135deg, var(--bg-2), #1a1233);
+      background: var(--g, linear-gradient(135deg, var(--bg-2), #1a1233));
       transition: transform .4s, border-color .4s;
     }
     .work-card:hover { transform: scale(1.03); border-color: var(--accent); }
+
+    /* dummy grid pattern + play button (shown until a real image is added) */
+    .work-card::before {
+      content: ''; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 34px 34px;
+    }
+    .play {
+      position: absolute; top: 42%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 64px; height: 64px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(255, 255, 255, .12);
+      border: 1px solid rgba(255, 255, 255, .35);
+      backdrop-filter: blur(6px);
+      font-size: 1.3rem; padding-left: 4px;
+      transition: transform .4s, background .4s;
+    }
+    .work-card:hover .play { transform: translate(-50%, -50%) scale(1.15); background: rgba(0, 229, 255, .35); }
+
+    .work-card img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; transition: transform .6s; z-index: 1;
+    }
+    .work-card:hover img { transform: scale(1.08); }
     .work-card .overlay {
+      position: relative; z-index: 2;
       width: 100%; padding: 22px;
       background: linear-gradient(transparent, rgba(0, 0, 0, .85));
     }
+    .work-card .play { z-index: 2; }
     .work-card small { color: var(--accent); letter-spacing: 3px; font-size: .7rem; }
     .work-card h3 { font-family: 'Orbitron', sans-serif; font-size: 1.05rem; }
-    .work-card img {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; transition: transform .6s;
-    }
-    .work-card:hover img { transform: scale(1.08); }
-    .work-card .overlay { position: relative; z-index: 1; }
     .center { text-align: center; margin-top: 50px; }
 
     /* ABOUT */
@@ -424,19 +448,22 @@
     }, { threshold: 0.5 });
     sections.forEach(s => spy.observe(s));
 
-    /* ---------- PORTFOLIO PROJECTS (edit this list) ---------- */
+    /* ---------- PORTFOLIO PROJECTS (edit this list) ----------
+       Dummy placeholders for now. Later we replace title, category,
+       image and link with your real projects. */
     const projects = [
-      { title: 'Project 01', category: 'VFX',            image: 'images/project1.jpg', link: 'https://www.youtube.com/@kulverse.' },
-      { title: 'Project 02', category: '3D ANIMATION',   image: 'images/project2.jpg', link: 'https://www.youtube.com/@kulverse.' },
-      { title: 'Project 03', category: 'CGI',            image: 'images/project3.jpg', link: 'https://www.youtube.com/@kulverse.' },
-      { title: 'Project 04', category: 'GRAPHIC DESIGN', image: 'images/project4.jpg', link: 'https://www.youtube.com/@kulverse.' },
-      { title: 'Project 05', category: 'VFX',            image: 'images/project5.jpg', link: 'https://www.youtube.com/@kulverse.' },
-      { title: 'Project 06', category: '3D ANIMATION',   image: 'images/project6.jpg', link: 'https://www.youtube.com/@kulverse.' }
+      { title: 'Project 01', category: 'VFX',            image: 'images/project1.jpg', link: 'https://www.youtube.com/@kulverse.', grad: 'linear-gradient(135deg, #0a2a4a, #00a8c6)' },
+      { title: 'Project 02', category: '3D ANIMATION',   image: 'images/project2.jpg', link: 'https://www.youtube.com/@kulverse.', grad: 'linear-gradient(135deg, #2a0a4a, #8a5cff)' },
+      { title: 'Project 03', category: 'CGI',            image: 'images/project3.jpg', link: 'https://www.youtube.com/@kulverse.', grad: 'linear-gradient(135deg, #4a0a2a, #ff4d8d)' },
+      { title: 'Project 04', category: 'GRAPHIC DESIGN', image: 'images/project4.jpg', link: 'https://www.youtube.com/@kulverse.', grad: 'linear-gradient(135deg, #4a2a0a, #ff9f43)' },
+      { title: 'Project 05', category: 'VFX',            image: 'images/project5.jpg', link: 'https://www.youtube.com/@kulverse.', grad: 'linear-gradient(135deg, #0a4a2a, #1dd1a1)' },
+      { title: 'Project 06', category: '3D ANIMATION',   image: 'images/project6.jpg', link: 'https://www.youtube.com/@kulverse.', grad: 'linear-gradient(135deg, #1a1a4a, #54a0ff)' }
     ];
 
     document.getElementById('workGrid').innerHTML = projects.map(p => `
-      <a class="work-card reveal" href="${p.link}" target="_blank" rel="noopener">
+      <a class="work-card reveal" href="${p.link}" target="_blank" rel="noopener" style="--g:${p.grad}">
         <img src="${p.image}" alt="${p.title}" loading="lazy" onerror="this.remove()" />
+        <div class="play">▶</div>
         <div class="overlay"><small>${p.category}</small><h3>${p.title}</h3></div>
       </a>`).join('');
 
