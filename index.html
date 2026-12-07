@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kuldeep Joshi | Kulverse – Director, VFX & 3D Artist</title>
-  <meta name="description" content="Kuldeep Joshi (Kulverse) – freelance Director, VFX and 3D Artist creating cinematic visual effects, 3D animation and CGI." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2307070d'/><text x='50' y='68' font-size='60' font-family='Arial' font-weight='900' text-anchor='middle' fill='%2300e5ff'>K</text></svg>" />
+  <title>Vishudh Chandarana | 3D Artist Portfolio</title>
+  <meta name="description" content="Vishudh Chandarana – 3D Artist & Digital Creator specializing in Autodesk Maya & Blender, 3D environments, hard-surface props and automotive modeling." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2307070d'/><text x='50' y='68' font-size='60' font-family='Arial' font-weight='900' text-anchor='middle' fill='%2300e5ff'>V</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
@@ -83,7 +83,7 @@
       margin-bottom: 14px;
     }
     .section-title span { color: var(--accent); }
-    .section-sub { color: var(--muted); max-width: 640px; margin-bottom: 50px; }
+    .section-sub { color: var(--muted); max-width: 640px; margin-bottom: 40px; }
 
     /* HERO */
     #home {
@@ -96,37 +96,41 @@
     }
     #home h1 {
       font-family: 'Orbitron', sans-serif;
-      font-size: clamp(2.6rem, 8vw, 6rem);
+      font-size: clamp(2.2rem, 7.5vw, 5.5rem);
       line-height: 1.05; font-weight: 900;
       background: linear-gradient(90deg, #fff, var(--accent) 60%, var(--accent-2));
       -webkit-background-clip: text; background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     .hero-role {
-      margin-top: 18px; font-size: clamp(1rem, 2vw, 1.4rem);
-      letter-spacing: 4px; color: var(--muted);
+      margin-top: 20px; font-size: clamp(1.05rem, 2.2vw, 1.5rem);
+      letter-spacing: 2px; color: var(--text); font-weight: 600;
     }
-    .hero-role b { color: var(--text); font-weight: 600; }
+    .hero-desc {
+      margin-top: 12px; max-width: 560px; color: var(--muted);
+      font-size: clamp(.92rem, 1.4vw, 1.05rem);
+    }
     .btn-row { margin-top: 40px; display: flex; gap: 16px; flex-wrap: wrap; }
     .btn {
       padding: 14px 34px; border-radius: 50px; text-decoration: none;
       font-weight: 600; letter-spacing: 1px; font-size: .9rem;
-      transition: transform .3s, box-shadow .3s;
+      transition: transform .3s, box-shadow .3s, background .3s;
+      cursor: pointer; font-family: inherit;
     }
     .btn:hover { transform: translateY(-3px); }
     .btn-primary {
       background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      color: #05050a;
+      color: #05050a; border: 0;
     }
     .btn-primary:hover { box-shadow: 0 10px 30px rgba(0, 229, 255, .35); }
-    .btn-outline { border: 1px solid var(--accent); color: var(--accent); }
+    .btn-outline { border: 1px solid var(--accent); color: var(--accent); background: transparent; }
     .btn-outline:hover { background: rgba(0, 229, 255, .1); }
     .scroll-hint {
       position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
       color: var(--muted); font-size: .75rem; letter-spacing: 3px;
     }
 
-    /* SERVICES */
+    /* EXPERTISE */
     .grid-3 {
       display: grid; gap: 28px;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -147,12 +151,26 @@
     .card p { color: var(--muted); font-size: .95rem; }
 
     /* PORTFOLIO */
+    .filters { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; }
+    .filter-btn {
+      padding: 10px 24px; border-radius: 50px; cursor: pointer;
+      background: transparent; color: var(--muted);
+      border: 1px solid var(--border); font-family: inherit;
+      font-size: .85rem; letter-spacing: 1px;
+      transition: all .3s;
+    }
+    .filter-btn:hover { color: var(--text); border-color: var(--accent); }
+    .filter-btn.active {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #05050a; border-color: transparent; font-weight: 600;
+    }
+
     .work-card {
       position: relative; overflow: hidden; border-radius: 18px;
       aspect-ratio: 16 / 10; border: 1px solid var(--border);
       display: flex; align-items: flex-end; text-decoration: none; color: var(--text);
       background: var(--g, linear-gradient(135deg, var(--bg-2), #1a1233));
-      transition: transform .4s, border-color .4s;
+      transition: transform .4s, border-color .4s, opacity .4s;
     }
     .work-card:hover { transform: scale(1.03); border-color: var(--accent); }
 
@@ -172,8 +190,9 @@
       background: rgba(255, 255, 255, .12);
       border: 1px solid rgba(255, 255, 255, .35);
       backdrop-filter: blur(6px);
-      font-size: 1.3rem; padding-left: 4px;
+      font-size: 1.3rem;
       transition: transform .4s, background .4s;
+      z-index: 2;
     }
     .work-card:hover .play { transform: translate(-50%, -50%) scale(1.15); background: rgba(0, 229, 255, .35); }
 
@@ -187,15 +206,16 @@
       width: 100%; padding: 22px;
       background: linear-gradient(transparent, rgba(0, 0, 0, .85));
     }
-    .work-card .play { z-index: 2; }
-    .work-card small { color: var(--accent); letter-spacing: 3px; font-size: .7rem; }
+    .work-card small { color: var(--accent); letter-spacing: 3px; font-size: .7rem; text-transform: uppercase; }
     .work-card h3 { font-family: 'Orbitron', sans-serif; font-size: 1.05rem; }
     .center { text-align: center; margin-top: 50px; }
 
     /* ABOUT */
-    .about-wrap { display: grid; gap: 50px; grid-template-columns: 1fr 1fr; align-items: center; }
+    .about-wrap { display: grid; gap: 50px; grid-template-columns: 1.2fr 1fr; align-items: center; }
     .about-text p { color: var(--muted); margin-bottom: 18px; }
+    .about-text p strong { color: var(--text); }
     .about-visual {
+      position: relative; overflow: hidden;
       aspect-ratio: 1; border-radius: 24px; border: 1px solid var(--border);
       background: radial-gradient(circle at 30% 30%, rgba(0, 229, 255, .25), transparent 60%),
                   radial-gradient(circle at 70% 70%, rgba(138, 92, 255, .3), transparent 60%),
@@ -204,17 +224,24 @@
       font-family: 'Orbitron', sans-serif; color: var(--muted); letter-spacing: 3px;
       text-align: center; padding: 20px;
     }
-    .stats { display: flex; gap: 36px; margin-top: 30px; flex-wrap: wrap; }
-    .stats div b { display: block; font-family: 'Orbitron', sans-serif; font-size: 1.8rem; color: var(--accent); }
-    .stats div span { color: var(--muted); font-size: .8rem; letter-spacing: 2px; }
+    .about-visual img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    }
+    .skills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .skills span {
+      padding: 8px 18px; border-radius: 50px; font-size: .8rem; letter-spacing: 1px;
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      transition: border-color .3s, color .3s;
+    }
+    .skills span:hover { border-color: var(--accent); color: var(--accent); }
 
     /* CONTACT */
     #contact { text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; }
     .big-mail {
-      font-family: 'Orbitron', sans-serif; font-size: clamp(1.2rem, 4vw, 2.4rem);
+      font-family: 'Orbitron', sans-serif; font-size: clamp(1rem, 3.6vw, 2.2rem);
       color: var(--text); text-decoration: none; margin: 20px 0 40px;
       border-bottom: 2px solid var(--accent); padding-bottom: 6px;
-      transition: color .3s;
+      transition: color .3s; word-break: break-all;
     }
     .big-mail:hover { color: var(--accent); }
     .socials { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
@@ -250,12 +277,12 @@
 
   <!-- ============ NAVIGATION ============ -->
   <header>
-    <a href="#home" class="logo">KUL<span>VERSE</span></a>
+    <a href="#home" class="logo">VISHUDH<span>.</span></a>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
     <nav id="nav">
       <ul>
         <li><a href="#home" class="active">Home</a></li>
-        <li><a href="#services">Services</a></li>
+        <li><a href="#expertise">Expertise</a></li>
         <li><a href="#portfolio">Portfolio</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -266,52 +293,63 @@
   <main>
     <!-- ============ HOME ============ -->
     <section id="home">
-      <p class="hero-tag">Kulverse Production</p>
-      <h1>KULDEEP<br />JOSHI</h1>
-      <p class="hero-role"><b>DIRECTOR</b> | <b>VFX</b> | <b>3D ARTIST</b></p>
+      <p class="hero-tag">3D Artist &amp; Digital Creator</p>
+      <h1>VISHUDH<br />CHANDARANA</h1>
+      <p class="hero-role">Crafting Digital Dimensions &amp; 3D Worlds</p>
+      <p class="hero-desc">
+        Specializing in Autodesk Maya &amp; Blender 3D modeling, surreal environment creation,
+        hard-surface assets, and automotive visual design.
+      </p>
       <div class="btn-row">
-        <a href="#portfolio" class="btn btn-primary">View My Work</a>
-        <a href="#contact" class="btn btn-outline">Hire Me</a>
+        <a href="#portfolio" class="btn btn-primary">Explore Portfolio</a>
+        <a href="#contact" class="btn btn-outline">Let's Connect</a>
       </div>
       <div class="scroll-hint">SCROLL ↓</div>
     </section>
 
-    <!-- ============ SERVICES ============ -->
-    <section id="services">
+    <!-- ============ EXPERTISE ============ -->
+    <section id="expertise">
       <h2 class="section-title reveal">What I <span>Create</span></h2>
       <p class="section-sub reveal">
-        Whether you're a filmmaker, a business owner needing 3D-rendered commercials,
-        or a creative visionary, I bring your vision to life with cinematic quality.
+        From futuristic sci-fi scenes to detailed vehicle designs, I build complex digital assets
+        with clean geometry, optimized topology and photorealistic PBR materials.
       </p>
       <div class="grid-3">
         <div class="card reveal">
-          <div class="icon">🎬</div>
-          <h3>VFX | CGI</h3>
-          <p>Cinematic-quality visual effects that blend seamlessly with live footage.</p>
+          <div class="icon">🌌</div>
+          <h3>3D ENVIRONMENTS</h3>
+          <p>Immersive sci-fi worlds with atmospheric lighting, volumetric shaders and modular assets.</p>
         </div>
         <div class="card reveal">
-          <div class="icon">🧊</div>
-          <h3>3D ANIMATION</h3>
-          <p>Stunning 3D animations and renders for films, ads and brands.</p>
+          <div class="icon">🛠️</div>
+          <h3>HARD SURFACE PROPS</h3>
+          <p>High-detail props with clean topology, PBR texturing and game-ready optimization.</p>
         </div>
         <div class="card reveal">
-          <div class="icon">🎨</div>
-          <h3>GRAPHIC DESIGN</h3>
-          <p>CGI graphic designs that capture attention and tell your story.</p>
+          <div class="icon">🚗</div>
+          <h3>AUTOMOTIVE MODELING</h3>
+          <p>Precise vehicle and concept models with studio lighting and realistic metallic shaders.</p>
         </div>
       </div>
     </section>
 
     <!-- ============ PORTFOLIO ============ -->
     <section id="portfolio">
-      <h2 class="section-title reveal">Selected <span>Work</span></h2>
-      <p class="section-sub reveal">A glimpse of my projects. Full videos are on YouTube and Instagram.</p>
+      <h2 class="section-title reveal">Show<span>case</span></h2>
+      <p class="section-sub reveal">Select a category to view specialized 3D work &amp; renders.</p>
+
+      <div class="filters reveal" id="filters">
+        <button class="filter-btn active" data-filter="All">All Works</button>
+        <button class="filter-btn" data-filter="3D Environment">3D Environment</button>
+        <button class="filter-btn" data-filter="Prop & Asset">Prop &amp; Asset</button>
+        <button class="filter-btn" data-filter="Automotive">Automotive</button>
+      </div>
 
       <!-- Projects are filled in automatically from the list in the script below -->
       <div class="grid-3" id="workGrid"></div>
 
       <div class="center reveal">
-        <a href="https://www.youtube.com/@kulverse." target="_blank" rel="noopener" class="btn btn-outline">All Work on YouTube</a>
+        <a href="https://www.artstation.com/chandaranavishudh8" target="_blank" rel="noopener" class="btn btn-outline">View Full Gallery on ArtStation</a>
       </div>
     </section>
 
@@ -320,38 +358,52 @@
       <div class="about-wrap">
         <div class="about-text">
           <h2 class="section-title reveal">About <span>Me</span></h2>
+          <p class="reveal"><strong>Hello, I'm Vishudh Chandarana.</strong></p>
           <p class="reveal">
-            I'm Kuldeep Joshi, a freelance VFX and 3D artist. Driven by a fusion of self-taught
-            expertise in VFX, 3D artistry and filmmaking, I'm an engineer with a passion to
-            revolutionize cinema.
+            I am a dedicated 3D Artist specializing in hard-surface asset creation, immersive 3D
+            environments, and high-detail automotive modeling. Powered by industry-standard software like
+            <strong>Autodesk Maya</strong> and <strong>Blender</strong>, I build complex digital assets
+            with clean geometry, optimized topology, and photorealistic PBR materials.
           </p>
           <p class="reveal">
-            Why Kulverse? Because it's all about quality. Every frame is crafted to captivate your audience.
+            Whether crafting futuristic sci-fi scenes, intricate vehicle designs, or standalone props for
+            games and cinematics, my focus is always on spatial lighting, atmosphere, and visual realism.
+            I am constantly pushing creative boundaries to bring surreal concepts into detailed 3D dimensions.
           </p>
-          <div class="stats reveal">
-            <div><b>VFX</b><span>CINEMATIC</span></div>
-            <div><b>3D</b><span>ARTISTRY</span></div>
-            <div><b>FILM</b><span>MAKING</span></div>
+          <div class="skills reveal">
+            <span>Autodesk Maya</span>
+            <span>Blender</span>
+            <span>3D Environments</span>
+            <span>Hard Surface Props</span>
+            <span>Automotive Modeling</span>
+            <span>PBR Texturing</span>
+            <span>Lighting &amp; Rendering</span>
           </div>
         </div>
-        <div class="about-visual reveal">YOUR PHOTO<br />COMES HERE</div>
+        <!-- Your photo: upload it as images/profile.jpg and it appears here automatically -->
+        <div class="about-visual reveal">
+          VISHUDH<br />CHANDARANA
+          <img src="images/profile.jpg" alt="Vishudh Chandarana, 3D Artist" onerror="this.remove()" />
+        </div>
       </div>
     </section>
 
     <!-- ============ CONTACT ============ -->
     <section id="contact">
-      <h2 class="section-title reveal">Let's <span>Work Together</span></h2>
-      <p class="section-sub reveal">Have a project in mind? Send me an email.</p>
-      <a class="big-mail reveal" href="mailto:kulverse@gmail.com">kulverse@gmail.com</a>
+      <h2 class="section-title reveal">Let's <span>Connect</span></h2>
+      <p class="section-sub reveal">
+        Interested in collaborating or hiring for freelance work? Get in touch via any of the platforms below.
+      </p>
+      <a class="big-mail reveal" href="mailto:chandaranavishudh@gmail.com">chandaranavishudh@gmail.com</a>
       <div class="socials reveal">
-        <a href="https://www.youtube.com/@kulverse." target="_blank" rel="noopener" class="btn btn-outline">YouTube</a>
-        <a href="https://www.instagram.com/kul.verse/" target="_blank" rel="noopener" class="btn btn-outline">Instagram</a>
-        <a href="https://linktr.ee/Kulverse" target="_blank" rel="noopener" class="btn btn-outline">Linktree</a>
+        <a href="https://www.linkedin.com/in/vishudh-chandarana-83124b2a6/" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
+        <a href="https://www.artstation.com/chandaranavishudh8" target="_blank" rel="noopener" class="btn btn-outline">ArtStation</a>
+        <a href="https://www.instagram.com/vishudh__" target="_blank" rel="noopener" class="btn btn-outline">Instagram</a>
       </div>
     </section>
   </main>
 
-  <footer>© 2026 Kulverse Production. All rights reserved.</footer>
+  <footer>© 2026 Vishudh Chandarana. All rights reserved.</footer>
 
   <!-- ============ 3D LIBRARY (Three.js) ============ -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -445,27 +497,42 @@
           links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id));
         }
       });
-    }, { threshold: 0.5 });
+    }, { threshold: 0.4 });
     sections.forEach(s => spy.observe(s));
 
     /* ---------- PORTFOLIO PROJECTS (edit this list) ----------
-       Dummy placeholders for now. Later we replace title, category,
-       image and link with your real projects. */
+       Dummy placeholders for now. Later we replace the images and links.
+       category must be exactly: '3D Environment', 'Prop & Asset' or 'Automotive' */
+    const ART = 'https://www.artstation.com/chandaranavishudh8';
     const projects = [
-      { title: 'Project 01', category: 'VFX',            image: 'images/project1.jpg', link: 'https://www.youtube.com/@kulverse.', grad: 'linear-gradient(135deg, #0a2a4a, #00a8c6)' },
-      { title: 'Project 02', category: '3D ANIMATION',   image: 'images/project2.jpg', link: 'https://www.youtube.com/@kulverse.', grad: 'linear-gradient(135deg, #2a0a4a, #8a5cff)' },
-      { title: 'Project 03', category: 'CGI',            image: 'images/project3.jpg', link: 'https://www.youtube.com/@kulverse.', grad: 'linear-gradient(135deg, #4a0a2a, #ff4d8d)' },
-      { title: 'Project 04', category: 'GRAPHIC DESIGN', image: 'images/project4.jpg', link: 'https://www.youtube.com/@kulverse.', grad: 'linear-gradient(135deg, #4a2a0a, #ff9f43)' },
-      { title: 'Project 05', category: 'VFX',            image: 'images/project5.jpg', link: 'https://www.youtube.com/@kulverse.', grad: 'linear-gradient(135deg, #0a4a2a, #1dd1a1)' },
-      { title: 'Project 06', category: '3D ANIMATION',   image: 'images/project6.jpg', link: 'https://www.youtube.com/@kulverse.', grad: 'linear-gradient(135deg, #1a1a4a, #54a0ff)' }
+      { title: 'Sci-Fi Environment',        category: '3D Environment', image: 'images/project1.jpg', link: ART, grad: 'linear-gradient(135deg, #0a2a4a, #00a8c6)' },
+      { title: 'Hard Surface Prop',         category: 'Prop & Asset',   image: 'images/project2.jpg', link: ART, grad: 'linear-gradient(135deg, #2a0a4a, #8a5cff)' },
+      { title: 'Vehicle & Concept Model',   category: 'Automotive',     image: 'images/project3.jpg', link: ART, grad: 'linear-gradient(135deg, #4a0a2a, #ff4d8d)' },
+      { title: 'Surreal Environment',       category: '3D Environment', image: 'images/project4.jpg', link: ART, grad: 'linear-gradient(135deg, #0a4a2a, #1dd1a1)' },
+      { title: 'Game-Ready Asset',          category: 'Prop & Asset',   image: 'images/project5.jpg', link: ART, grad: 'linear-gradient(135deg, #4a2a0a, #ff9f43)' },
+      { title: 'Studio Car Render',         category: 'Automotive',     image: 'images/project6.jpg', link: ART, grad: 'linear-gradient(135deg, #1a1a4a, #54a0ff)' }
     ];
 
-    document.getElementById('workGrid').innerHTML = projects.map(p => `
-      <a class="work-card reveal" href="${p.link}" target="_blank" rel="noopener" style="--g:${p.grad}">
-        <img src="${p.image}" alt="${p.title}" loading="lazy" onerror="this.remove()" />
-        <div class="play">▶</div>
-        <div class="overlay"><small>${p.category}</small><h3>${p.title}</h3></div>
-      </a>`).join('');
+    const grid = document.getElementById('workGrid');
+
+    function renderProjects(filter) {
+      const list = filter === 'All' ? projects : projects.filter(p => p.category === filter);
+      grid.innerHTML = list.map(p => `
+        <a class="work-card reveal show" href="${p.link}" target="_blank" rel="noopener" style="--g:${p.grad}">
+          <img src="${p.image}" alt="${p.title}" loading="lazy" onerror="this.remove()" />
+          <div class="play">▶</div>
+          <div class="overlay"><small>${p.category}</small><h3>${p.title}</h3></div>
+        </a>`).join('');
+    }
+    renderProjects('All');
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderProjects(btn.dataset.filter);
+      });
+    });
 
     /* ---------- REVEAL ON SCROLL ---------- */
     const revealObs = new IntersectionObserver(entries => {
