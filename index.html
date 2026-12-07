@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kuldeep Joshi | Kulverse – Director, VFX & 3D Artist</title>
+  <meta name="description" content="Kuldeep Joshi (Kulverse) – freelance Director, VFX and 3D Artist creating cinematic visual effects, 3D animation and CGI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #07070d;
+      --bg-2: #0e0e1a;
+      --text: #eaeaf5;
+      --muted: #9a9ab5;
+      --accent: #00e5ff;
+      --accent-2: #8a5cff;
+      --card: rgba(255, 255, 255, 0.04);
+      --border: rgba(255, 255, 255, 0.1);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* 3D canvas sits behind everything */
+    #bg-canvas {
+      position: fixed; inset: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    main, footer, header { position: relative; z-index: 1; }
+
+    /* ---------- NAVIGATION ---------- */
+    header {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 6%;
+      background: rgba(7, 7, 13, 0.6);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900; letter-spacing: 3px;
+      color: var(--text); text-decoration: none; font-size: 1.2rem;
+    }
+    .logo span { color: var(--accent); }
+    nav ul { display: flex; gap: 34px; list-style: none; }
+    nav a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase;
+      transition: color .3s; position: relative; padding: 4px 0;
+    }
+    nav a::after {
+      content: ''; position: absolute; left: 0; bottom: -2px;
+      width: 0; height: 2px; background: var(--accent);
+      transition: width .3s;
+    }
+    nav a:hover, nav a.active { color: var(--text); }
+    nav a:hover::after, nav a.active::after { width: 100%; }
+
+    .menu-btn {
+      display: none; background: none; border: 0;
+      color: var(--text); font-size: 1.8rem; cursor: pointer;
+    }
+
+    /* ---------- SECTIONS ---------- */
+    section { padding: 110px 6%; min-height: 100vh; }
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      margin-bottom: 14px;
+    }
+    .section-title span { color: var(--accent); }
+    .section-sub { color: var(--muted); max-width: 640px; margin-bottom: 50px; }
+
+    /* HERO */
+    #home {
+      display: flex; flex-direction: column; justify-content: center;
+      align-items: flex-start; min-height: 100vh;
+    }
+    .hero-tag {
+      color: var(--accent); letter-spacing: 6px; font-size: .85rem;
+      text-transform: uppercase; margin-bottom: 16px;
+    }
+    #home h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2.6rem, 8vw, 6rem);
+      line-height: 1.05; font-weight: 900;
+      background: linear-gradient(90deg, #fff, var(--accent) 60%, var(--accent-2));
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-role {
+      margin-top: 18px; font-size: clamp(1rem, 2vw, 1.4rem);
+      letter-spacing: 4px; color: var(--muted);
+    }
+    .hero-role b { color: var(--text); font-weight: 600; }
+    .btn-row { margin-top: 40px; display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn {
+      padding: 14px 34px; border-radius: 50px; text-decoration: none;
+      font-weight: 600; letter-spacing: 1px; font-size: .9rem;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #05050a;
+    }
+    .btn-primary:hover { box-shadow: 0 10px 30px rgba(0, 229, 255, .35); }
+    .btn-outline { border: 1px solid var(--accent); color: var(--accent); }
+    .btn-outline:hover { background: rgba(0, 229, 255, .1); }
+    .scroll-hint {
+      position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+      color: var(--muted); font-size: .75rem; letter-spacing: 3px;
+    }
+
+    /* SERVICES */
+    .grid-3 {
+      display: grid; gap: 28px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 34px 28px;
+      backdrop-filter: blur(8px);
+      transition: transform .4s, border-color .4s, box-shadow .4s;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: var(--accent);
+      box-shadow: 0 15px 40px rgba(0, 229, 255, .12);
+    }
+    .card .icon { font-size: 2.4rem; margin-bottom: 14px; }
+    .card h3 { font-family: 'Orbitron', sans-serif; font-size: 1.1rem; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: .95rem; }
+
+    /* PORTFOLIO */
+    .work-card {
+      position: relative; overflow: hidden; border-radius: 18px;
+      aspect-ratio: 16 / 10; border: 1px solid var(--border);
+      display: flex; align-items: flex-end; text-decoration: none; color: var(--text);
+      background: linear-gradient(135deg, var(--bg-2), #1a1233);
+      transition: transform .4s, border-color .4s;
+    }
+    .work-card:hover { transform: scale(1.03); border-color: var(--accent); }
+    .work-card .overlay {
+      width: 100%; padding: 22px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, .85));
+    }
+    .work-card small { color: var(--accent); letter-spacing: 3px; font-size: .7rem; }
+    .work-card h3 { font-family: 'Orbitron', sans-serif; font-size: 1.05rem; }
+    .center { text-align: center; margin-top: 50px; }
+
+    /* ABOUT */
+    .about-wrap { display: grid; gap: 50px; grid-template-columns: 1fr 1fr; align-items: center; }
+    .about-text p { color: var(--muted); margin-bottom: 18px; }
+    .about-visual {
+      aspect-ratio: 1; border-radius: 24px; border: 1px solid var(--border);
+      background: radial-gradient(circle at 30% 30%, rgba(0, 229, 255, .25), transparent 60%),
+                  radial-gradient(circle at 70% 70%, rgba(138, 92, 255, .3), transparent 60%),
+                  var(--bg-2);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Orbitron', sans-serif; color: var(--muted); letter-spacing: 3px;
+      text-align: center; padding: 20px;
+    }
+    .stats { display: flex; gap: 36px; margin-top: 30px; flex-wrap: wrap; }
+    .stats div b { display: block; font-family: 'Orbitron', sans-serif; font-size: 1.8rem; color: var(--accent); }
+    .stats div span { color: var(--muted); font-size: .8rem; letter-spacing: 2px; }
+
+    /* CONTACT */
+    #contact { text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+    .big-mail {
+      font-family: 'Orbitron', sans-serif; font-size: clamp(1.2rem, 4vw, 2.4rem);
+      color: var(--text); text-decoration: none; margin: 20px 0 40px;
+      border-bottom: 2px solid var(--accent); padding-bottom: 6px;
+      transition: color .3s;
+    }
+    .big-mail:hover { color: var(--accent); }
+    .socials { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+
+    footer {
+      text-align: center; padding: 30px; color: var(--muted);
+      font-size: .8rem; border-top: 1px solid var(--border);
+      background: rgba(7, 7, 13, .8);
+    }
+
+    /* scroll reveal */
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity .9s, transform .9s; }
+    .reveal.show { opacity: 1; transform: none; }
+
+    /* ---------- MOBILE ---------- */
+    @media (max-width: 800px) {
+      .menu-btn { display: block; }
+      nav {
+        position: absolute; top: 100%; left: 0; right: 0;
+        background: rgba(7, 7, 13, .97);
+        max-height: 0; overflow: hidden; transition: max-height .4s;
+      }
+      nav.open { max-height: 400px; border-bottom: 1px solid var(--border); }
+      nav ul { flex-direction: column; gap: 0; padding: 10px 6%; }
+      nav li { padding: 14px 0; border-bottom: 1px solid var(--border); }
+      .about-wrap { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header>
+    <a href="#home" class="logo">KUL<span>VERSE</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    <nav id="nav">
+      <ul>
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ HOME ============ -->
+    <section id="home">
+      <p class="hero-tag">Kulverse Production</p>
+      <h1>KULDEEP<br />JOSHI</h1>
+      <p class="hero-role"><b>DIRECTOR</b> | <b>VFX</b> | <b>3D ARTIST</b></p>
+      <div class="btn-row">
+        <a href="#portfolio" class="btn btn-primary">View My Work</a>
+        <a href="#contact" class="btn btn-outline">Hire Me</a>
+      </div>
+      <div class="scroll-hint">SCROLL ↓</div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section id="services">
+      <h2 class="section-title reveal">What I <span>Create</span></h2>
+      <p class="section-sub reveal">
+        Whether you're a filmmaker, a business owner needing 3D-rendered commercials,
+        or a creative visionary, I bring your vision to life with cinematic quality.
+      </p>
+      <div class="grid-3">
+        <div class="card reveal">
+          <div class="icon">🎬</div>
+          <h3>VFX | CGI</h3>
+          <p>Cinematic-quality visual effects that blend seamlessly with live footage.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">🧊</div>
+          <h3>3D ANIMATION</h3>
+          <p>Stunning 3D animations and renders for films, ads and brands.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">🎨</div>
+          <h3>GRAPHIC DESIGN</h3>
+          <p>CGI graphic designs that capture attention and tell your story.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PORTFOLIO ============ -->
+    <section id="portfolio">
+      <h2 class="section-title reveal">Selected <span>Work</span></h2>
+      <p class="section-sub reveal">A glimpse of my projects. Full videos are on YouTube and Instagram.</p>
+      <div class="grid-3">
+        <a class="work-card reveal" href="https://www.youtube.com/@kulverse." target="_blank" rel="noopener">
+          <div class="overlay"><small>VFX</small><h3>Project 01</h3></div>
+        </a>
+        <a class="work-card reveal" href="https://www.youtube.com/@kulverse." target="_blank" rel="noopener">
+          <div class="overlay"><small>3D ANIMATION</small><h3>Project 02</h3></div>
+        </a>
+        <a class="work-card reveal" href="https://www.youtube.com/@kulverse." target="_blank" rel="noopener">
+          <div class="overlay"><small>CGI</small><h3>Project 03</h3></div>
+        </a>
+        <a class="work-card reveal" href="https://www.youtube.com/@kulverse." target="_blank" rel="noopener">
+          <div class="overlay"><small>GRAPHIC DESIGN</small><h3>Project 04</h3></div>
+        </a>
+        <a class="work-card reveal" href="https://www.youtube.com/@kulverse." target="_blank" rel="noopener">
+          <div class="overlay"><small>VFX</small><h3>Project 05</h3></div>
+        </a>
+        <a class="work-card reveal" href="https://www.youtube.com/@kulverse." target="_blank" rel="noopener">
+          <div class="overlay"><small>3D ANIMATION</small><h3>Project 06</h3></div>
+        </a>
+      </div>
+      <div class="center reveal">
+        <a href="https://www.youtube.com/@kulverse." target="_blank" rel="noopener" class="btn btn-outline">All Work on YouTube</a>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about">
+      <div class="about-wrap">
+        <div class="about-text">
+          <h2 class="section-title reveal">About <span>Me</span></h2>
+          <p class="reveal">
+            I'm Kuldeep Joshi, a freelance VFX and 3D artist. Driven by a fusion of self-taught
+            expertise in VFX, 3D artistry and filmmaking, I'm an engineer with a passion to
+            revolutionize cinema.
+          </p>
+          <p class="reveal">
+            Why Kulverse? Because it's all about quality. Every frame is crafted to captivate your audience.
+          </p>
+          <div class="stats reveal">
+            <div><b>VFX</b><span>CINEMATIC</span></div>
+            <div><b>3D</b><span>ARTISTRY</span></div>
+            <div><b>FILM</b><span>MAKING</span></div>
+          </div>
+        </div>
+        <div class="about-visual reveal">YOUR PHOTO<br />COMES HERE</div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact">
+      <h2 class="section-title reveal">Let's <span>Work Together</span></h2>
+      <p class="section-sub reveal">Have a project in mind? Send me an email.</p>
+      <a class="big-mail reveal" href="mailto:kulverse@gmail.com">kulverse@gmail.com</a>
+      <div class="socials reveal">
+        <a href="https://www.youtube.com/@kulverse." target="_blank" rel="noopener" class="btn btn-outline">YouTube</a>
+        <a href="https://www.instagram.com/kul.verse/" target="_blank" rel="noopener" class="btn btn-outline">Instagram</a>
+        <a href="https://linktr.ee/Kulverse" target="_blank" rel="noopener" class="btn btn-outline">Linktree</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Kulverse Production. All rights reserved.</footer>
+
+  <!-- ============ 3D LIBRARY (Three.js) ============ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <script>
+    /* ---------- 3D BACKGROUND ---------- */
+    const canvas = document.getElementById('bg-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.z = 8;
+
+    // Main wireframe shape
+    const knot = new THREE.Mesh(
+      new THREE.TorusKnotGeometry(1.6, 0.45, 160, 20),
+      new THREE.MeshBasicMaterial({ color: 0x00e5ff, wireframe: true, transparent: true, opacity: 0.35 })
+    );
+    knot.position.set(3, 0, 0);
+    scene.add(knot);
+
+    // Secondary shape
+    const ico = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(0.9, 1),
+      new THREE.MeshBasicMaterial({ color: 0x8a5cff, wireframe: true, transparent: true, opacity: 0.5 })
+    );
+    ico.position.set(-4, -2, -2);
+    scene.add(ico);
+
+    // Particles
+    const count = 900;
+    const pos = new Float32Array(count * 3);
+    for (let i = 0; i < count * 3; i++) pos[i] = (Math.random() - 0.5) * 30;
+    const pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const particles = new THREE.Points(
+      pGeo,
+      new THREE.PointsMaterial({ color: 0xffffff, size: 0.03, transparent: true, opacity: 0.7 })
+    );
+    scene.add(particles);
+
+    // Mouse parallax
+    let mx = 0, my = 0;
+    window.addEventListener('mousemove', e => {
+      mx = (e.clientX / window.innerWidth - 0.5) * 2;
+      my = (e.clientY / window.innerHeight - 0.5) * 2;
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = performance.now() * 0.0004;
+      knot.rotation.x = t;
+      knot.rotation.y = t * 1.3;
+      ico.rotation.x = -t * 1.5;
+      ico.rotation.y = t;
+      particles.rotation.y = t * 0.15;
+
+      // smooth camera follow mouse + scroll
+      camera.position.x += (mx * 0.8 - camera.position.x) * 0.04;
+      camera.position.y += (-my * 0.8 - camera.position.y) * 0.04;
+      const scrollY = window.scrollY / 1000;
+      knot.position.y = -scrollY * 1.5;
+      camera.lookAt(0, 0, 0);
+
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    /* ---------- MOBILE MENU ---------- */
+    const menuBtn = document.getElementById('menuBtn');
+    const nav = document.getElementById('nav');
+    menuBtn.addEventListener('click', () => nav.classList.toggle('open'));
+    nav.querySelectorAll('a').forEach(a =>
+      a.addEventListener('click', () => nav.classList.remove('open'))
+    );
+
+    /* ---------- ACTIVE LINK ON SCROLL ---------- */
+    const sections = document.querySelectorAll('section');
+    const links = document.querySelectorAll('nav a');
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id));
+        }
+      });
+    }, { threshold: 0.5 });
+    sections.forEach(s => spy.observe(s));
+
+    /* ---------- REVEAL ON SCROLL ---------- */
+    const revealObs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+  </script>
+</body>
+</html>
