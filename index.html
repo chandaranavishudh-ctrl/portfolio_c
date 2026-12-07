@@ -160,6 +160,12 @@
     }
     .work-card small { color: var(--accent); letter-spacing: 3px; font-size: .7rem; }
     .work-card h3 { font-family: 'Orbitron', sans-serif; font-size: 1.05rem; }
+    .work-card img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; transition: transform .6s;
+    }
+    .work-card:hover img { transform: scale(1.08); }
+    .work-card .overlay { position: relative; z-index: 1; }
     .center { text-align: center; margin-top: 50px; }
 
     /* ABOUT */
@@ -276,26 +282,10 @@
     <section id="portfolio">
       <h2 class="section-title reveal">Selected <span>Work</span></h2>
       <p class="section-sub reveal">A glimpse of my projects. Full videos are on YouTube and Instagram.</p>
-      <div class="grid-3">
-        <a class="work-card reveal" href="https://www.youtube.com/@kulverse." target="_blank" rel="noopener">
-          <div class="overlay"><small>VFX</small><h3>Project 01</h3></div>
-        </a>
-        <a class="work-card reveal" href="https://www.youtube.com/@kulverse." target="_blank" rel="noopener">
-          <div class="overlay"><small>3D ANIMATION</small><h3>Project 02</h3></div>
-        </a>
-        <a class="work-card reveal" href="https://www.youtube.com/@kulverse." target="_blank" rel="noopener">
-          <div class="overlay"><small>CGI</small><h3>Project 03</h3></div>
-        </a>
-        <a class="work-card reveal" href="https://www.youtube.com/@kulverse." target="_blank" rel="noopener">
-          <div class="overlay"><small>GRAPHIC DESIGN</small><h3>Project 04</h3></div>
-        </a>
-        <a class="work-card reveal" href="https://www.youtube.com/@kulverse." target="_blank" rel="noopener">
-          <div class="overlay"><small>VFX</small><h3>Project 05</h3></div>
-        </a>
-        <a class="work-card reveal" href="https://www.youtube.com/@kulverse." target="_blank" rel="noopener">
-          <div class="overlay"><small>3D ANIMATION</small><h3>Project 06</h3></div>
-        </a>
-      </div>
+
+      <!-- Projects are filled in automatically from the list in the script below -->
+      <div class="grid-3" id="workGrid"></div>
+
       <div class="center reveal">
         <a href="https://www.youtube.com/@kulverse." target="_blank" rel="noopener" class="btn btn-outline">All Work on YouTube</a>
       </div>
@@ -433,6 +423,22 @@
       });
     }, { threshold: 0.5 });
     sections.forEach(s => spy.observe(s));
+
+    /* ---------- PORTFOLIO PROJECTS (edit this list) ---------- */
+    const projects = [
+      { title: 'Project 01', category: 'VFX',            image: 'images/project1.jpg', link: 'https://www.youtube.com/@kulverse.' },
+      { title: 'Project 02', category: '3D ANIMATION',   image: 'images/project2.jpg', link: 'https://www.youtube.com/@kulverse.' },
+      { title: 'Project 03', category: 'CGI',            image: 'images/project3.jpg', link: 'https://www.youtube.com/@kulverse.' },
+      { title: 'Project 04', category: 'GRAPHIC DESIGN', image: 'images/project4.jpg', link: 'https://www.youtube.com/@kulverse.' },
+      { title: 'Project 05', category: 'VFX',            image: 'images/project5.jpg', link: 'https://www.youtube.com/@kulverse.' },
+      { title: 'Project 06', category: '3D ANIMATION',   image: 'images/project6.jpg', link: 'https://www.youtube.com/@kulverse.' }
+    ];
+
+    document.getElementById('workGrid').innerHTML = projects.map(p => `
+      <a class="work-card reveal" href="${p.link}" target="_blank" rel="noopener">
+        <img src="${p.image}" alt="${p.title}" loading="lazy" onerror="this.remove()" />
+        <div class="overlay"><small>${p.category}</small><h3>${p.title}</h3></div>
+      </a>`).join('');
 
     /* ---------- REVEAL ON SCROLL ---------- */
     const revealObs = new IntersectionObserver(entries => {
